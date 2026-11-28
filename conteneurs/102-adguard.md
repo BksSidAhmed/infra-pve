@@ -12,9 +12,12 @@
 ## Service
 
 - **AdGuard Home** (binaire, pas Docker) : DNS sur le port 53, interface web http://192.168.1.102 (port 80).
-- Serveurs amont en DNS chiffré (DoH) : Quad9 (`dns10.quad9.net`) et Cloudflare (`1.1.1.1`), en répartition de charge.
+- Serveurs amont en DNS chiffré (DoH) : Cloudflare (`cloudflare-dns.com`) et Google (`dns.google`), en répartition de charge.
+  Amorçage (bootstrap) : `8.8.8.8` puis la Livebox `192.168.1.1` ; secours (fallback) : la Livebox.
+  **Ne pas utiliser `1.1.1.1` ni Quad9** : la Livebox intercepte `1.1.1.1` (elle répond avec son propre certificat)
+  et bloque Quad9 (constaté le 28/11/2026).
 - Réécritures DNS (`filtering.rewrites`) : `accueil.home` → `192.168.1.104`.
-- Sauvegardes de config : `AdGuardHome.yaml.bak`, `AdGuardHome.yaml.bak-accueil`.
+- Sauvegardes de config : `AdGuardHome.yaml.bak`, `AdGuardHome.yaml.bak-accueil`, `AdGuardHome.yaml.bak-dns-livebox` (avant le 28/11).
 
 ## Ajouter un nom local
 

@@ -2,6 +2,15 @@
 
 Format : date — quoi — pourquoi — comment revenir en arrière. Le plus récent en haut.
 
+## 2026-11-28
+- 23:40 — **CT 102 AdGuard : serveurs DNS amont changés** (accord de Boukais). Avant : Quad9 + `https://1.1.1.1` (bootstrap Quad9).
+  Après : `https://cloudflare-dns.com/dns-query` + `https://dns.google/dns-query`, bootstrap `8.8.8.8` et `192.168.1.1`,
+  fallback `192.168.1.1`. Pourquoi : le PC n'avait plus Internet sans ProtonVPN ; la Livebox intercepte `1.1.1.1`
+  (certificat Livebox) et ne laisse plus passer Quad9, donc AdGuard ne résolvait plus rien. Boukais avait aussi activé
+  le DNS Orange sur la Livebox, ce qui est peut-être la cause (non vérifié). Le redémarrage d'AdGuard a pris environ 1 min 30.
+  Retour arrière : `pct exec 102 -- cp /opt/AdGuardHome/AdGuardHome.yaml.bak-dns-livebox /opt/AdGuardHome/AdGuardHome.yaml`
+  puis `pct exec 102 -- systemctl restart AdGuardHome`.
+
 ## 2026-11-24
 - 21:03-21:07 — **Bascule de Plex et des *arr sur Disque2** (accord de Boukais) : copie arrêtée, CT 101 et 100 arrêtés,
   liens durs `media/` → `downloads/` recréés sur Disque2 (250 recréés, 235 dont le fichier n'avait pas été copié,

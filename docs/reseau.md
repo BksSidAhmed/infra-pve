@@ -17,7 +17,7 @@ Tous sur `vmbr0` avec une IP fixe, passerelle `192.168.1.1`.
 |---|---|---|---|
 | 100 plex | 192.168.1.100 | 192.168.1.1 | 32400 |
 | 101 arr | 192.168.1.101 | 192.168.1.1 | 5055, 6767, 7878, 8989, 8080 et 9696 (via gluetun) |
-| 102 adguard | 192.168.1.102 | 1.1.1.1 | 53 (DNS), 80 (web) |
+| 102 adguard | 192.168.1.102 | 1.1.1.1 (intercepté par la Livebox, marche quand même) | 53 (DNS), 80 (web) |
 | 103 paperless | 192.168.1.103 | 192.168.1.1 | 8000, 445 (Samba) |
 | 104 accueil | 192.168.1.104 | 1.1.1.1 | 80 |
 | 105 surveillance | 192.168.1.105 | 1.1.1.1 | 80 (Uptime Kuma) |
@@ -35,7 +35,9 @@ Tous sur `vmbr0` avec une IP fixe, passerelle `192.168.1.1`.
 
 ## DNS et AdGuard
 
-- AdGuard Home (CT 102) interroge Quad9 et Cloudflare en DoH (`upstream_mode: load_balance`).
+- AdGuard Home (CT 102) interroge Cloudflare (`cloudflare-dns.com`) et Google (`dns.google`) en DoH (`upstream_mode: load_balance`),
+  avec la Livebox en secours. Depuis le 28/11/2026 la Livebox intercepte `1.1.1.1` et bloque Quad9 : ne pas les remettre.
+- Symptôme si AdGuard n'arrive plus à joindre ses serveurs amont : plus d'Internet sur le PC sans VPN (le VPN a son propre DNS).
 - Réécriture DNS : `accueil.home` → `192.168.1.104`.
 - Les CT eux-mêmes n'utilisent pas AdGuard.
 
